@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply rounded-2xl border transition-all duration-300 backdrop-blur-xl;
+    @apply bg-white/80 border-slate-200/80 shadow-lg shadow-slate-200/40;
+    @apply dark:bg-[#0b1329]/75 dark:border-cyan-400/15 dark:shadow-[0_8px_32px_rgba(2,6,23,0.65)];
+  }
+
+  .glass-card-hover {
+    @apply glass-card hover:border-cyan-500/45 dark:hover:border-cyan-400/40 hover:shadow-neon-cyan;
+  }
+
+  .cyber-input {
+    @apply w-full rounded-xl border px-3.5 py-2.5 text-sm outline-none transition-all duration-200;
+    @apply bg-white/90 border-slate-300 text-slate-900 placeholder-slate-400;
+    @apply focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20;
+    @apply dark:bg-[#060c1d]/90 dark:border-slate-700/80 dark:text-slate-100 dark:placeholder-slate-500;
+    @apply dark:focus:border-cyan-400 dark:focus:ring-cyan-400/20;
+  }
+
+  .cyber-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold text-white transition-all duration-200;
+    @apply bg-gradient-to-r from-cyan-500 via-blue-600 to-purple-600 shadow-lg shadow-cyan-500/20;
+    @apply hover:brightness-110 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .cyber-btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-medium transition-all duration-200;
+    @apply bg-white/80 border-slate-300 text-slate-700 hover:bg-slate-100;
+    @apply dark:bg-slate-900/70 dark:border-slate-700/80 dark:text-slate-200 dark:hover:border-cyan-400/40 dark:hover:bg-slate-800/80;
+    @apply active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+}
+
+/* Custom sleek cyber scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(56, 189, 248, 0.28);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(56, 189, 248, 0.5);
+}
+
+/* Animated cyber background grid */
+.cyber-grid-bg {
+  background-size: 44px 44px;
+  background-image:
+    linear-gradient(to right, rgba(34, 211, 238, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(168, 85, 247, 0.06) 1px, transparent 1px);
+}
+
+@keyframes scanlineSweep {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100vh);
+  }
+}
+
+.cyber-scanline {
+  animation: scanlineSweep 10s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cyber-scanline {
+    animation: none;
+  }
+}

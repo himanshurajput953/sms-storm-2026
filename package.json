@@ -1,0 +1,21 @@
+{
+  "name": "sms-storm-2026",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SMS STORM 2026 — Advanced Local SMS Simulation Platform (DEMO MODE ONLY)",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "build": "npm --prefix client run build",
+    "start": "npm --prefix server run start",
+    "test": "npm --prefix server test",
+    "test:e2e": "node tests/e2e-browser.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.50.1"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  }
+}
